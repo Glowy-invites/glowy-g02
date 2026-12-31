@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample Invitation | Grace & Theo — Wedding Invitation</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕊️</text></svg>">
+
+  <!-- Google Fonts: Luxury Arabic Amiri + Script Names Monsieur La Doulaise + Ballet + Instrument Serif + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Ballet:opsz@16..72&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Preload Critical Visual Assets for Garland and Couple -->
+  <link rel="preload" as="image" href="assets/images/pearl-garland-2-base.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/images/dresscode-couple-new-transparent.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/images/art-4.svg" type="image/svg+xml">
+</head>
+<body class="scroll-locked">
+
+  <!-- ======================================================================
+       MAIN MOBILE CONTAINER (FITTED TO MOBILE SCREEN / CENTERED ON DESKTOP)
+       ====================================================================== -->
+  <div class="site-wrapper">
+    <main>
+      <!-- ==================================================================
+           1. HERO SECTION (ENVELOPE OPENING & WEDDING ANNOUNCEMENT)
+           ================================================================== -->
+      <section id="hero" class="hero-section" aria-label="Wedding Invitation">
+        <!-- Opened Envelope Fallback Frame (always present behind video) -->
+        <img src="assets/images/open-envelope-frame.jpg" alt="" class="hero-bg-fallback" aria-hidden="true" decoding="async">
+
+        <!-- Envelope Opening Video (pauses on last frame as permanent hero background) -->
+        <video id="intro-video" class="hero-video" playsinline webkit-playsinline x5-playsinline muted preload="auto">
+          <source src="assets/videos/open.mp4" type="video/mp4">
+        </video>
+
+        <!-- Closed Envelope Cover Image with Interactive Wax Seal -->
+        <div class="intro-cover-wrap" id="intro-cover-wrap">
+          <img src="assets/images/cover.webp" alt="Wedding envelope with wax seal" class="intro-cover-img" fetchpriority="high" decoding="async">
+          <button type="button" class="seal-trigger" id="seal-trigger" aria-label="Open invitation">
+            <span class="seal-ring"></span>
+          </button>
+        </div>
+
+        <!-- Hero Texts & Wedding Details (Names in English Only) -->
+        <div class="hero-names-content hero-names-in-card" id="hero-names-content">
+          <p class="hero-subtitle" data-bind="couple.subheading">Together with their families</p>
+          <h1 class="hero-names" lang="en" dir="ltr">
+            <span class="hero-name-first" data-bind="couple.groomEn">Theo</span>
+            <img src="assets/images/art-4.svg" alt="Wedding rings" class="hero-rings-between" decoding="async">
+            <span class="hero-name-second" data-bind="couple.brideEn">Grace</span>
+          </h1>
+          <div class="hero-date-wrap" dir="ltr">
+            <span class="hero-line"></span>
+            <span class="hero-date" data-bind="couple.dateFormatted">06/19/2027</span>
+            <span class="hero-line"></span>
+          </div>
+          <div class="hero-venue" data-bind="couple.venue">Boston Public Garden</div>
+          <div class="hero-location" data-bind="couple.city">Boston, MA</div>
+          
+          <button type="button" class="enter-invitation-btn" id="enter-invitation-btn" aria-label="Open invitation">Open invitation &darr;</button>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           2. INTRO TEXT SECTION
+           ================================================================== -->
+      <section id="intro-text" class="section intro-text-section" aria-label="Invitation message">
+        <div class="container text-center">
+          <div class="intro-art-wrap reveal">
+            <img src="assets/images/art-1.svg" alt="Illustration of swans" class="intro-swans-svg" loading="lazy" decoding="async">
+          </div>
+          <h2 class="section-title reveal reveal-delay-1" data-bind="couple.subheading">Together with their families</h2>
+          <p class="intro-paragraph reveal reveal-delay-2" data-bind="couple.invitationMessage">
+            Theo Brooks invites you to celebrate his marriage to Grace Parker. We hope you’ll join us as we start this new chapter surrounded by the people we love most.
+          </p>
+          <div class="floral-divider reveal reveal-delay-3">
+            <span class="divider-line"></span>
+            <span class="divider-diamond">✦</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           3. COUNTDOWN SECTION
+           ================================================================== -->
+      <section id="countdown" class="countdown-section" aria-label="Wedding countdown">
+        <!-- Top Scalloped Lace Frame -->
+        <div class="lace-border-wrap lace-border-top">
+          <img src="assets/images/lace-border-white.webp" alt="" class="lace-border-img" decoding="async">
+        </div>
+        
+        <div class="countdown-inner-wrap reveal">
+          <!-- Ribbon Bow Ornament Frame -->
+          <div class="countdown-bow-frame">
+            <img src="assets/images/countdown-bows-ivory.webp" alt="" class="countdown-bow-img" decoding="async">
+            <div class="countdown-content">
+              <h2 class="countdown-heading">Countdown</h2>
+              <div class="countdown-grid" id="countdown-timer" dir="ltr">
+                <div class="countdown-item">
+                  <span class="countdown-num" id="cd-days">00</span>
+                  <span class="countdown-label">Days</span>
+                </div>
+                <span class="countdown-colon">:</span>
+                <div class="countdown-item">
+                  <span class="countdown-num" id="cd-hours">00</span>
+                  <span class="countdown-label">Hours</span>
+                </div>
+                <span class="countdown-colon">:</span>
+                <div class="countdown-item">
+                  <span class="countdown-num" id="cd-minutes">00</span>
+                  <span class="countdown-label">Minutes</span>
+                </div>
+                <span class="countdown-colon">:</span>
+                <div class="countdown-item">
+                  <span class="countdown-num" id="cd-seconds">00</span>
+                  <span class="countdown-label">Seconds</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Scalloped Lace Frame -->
+        <div class="lace-border-wrap lace-border-bottom">
+          <img src="assets/images/lace-border-white.webp" alt="" class="lace-border-img" decoding="async">
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PEARL GARLAND SECTION
+           ================================================================== -->
+      <section id="pearl-garland" class="pearl-garland-section" aria-hidden="true">
+        <div class="pearl-garland-wrap">
+          <img src="assets/images/pearl-garland-2-base.webp" alt="" class="pearl-garland-base" width="1774" height="887" loading="eager" decoding="async">
+          <div class="pearl-strand strand-0">
+            <img src="assets/images/pearl-garland-2-strand-0.webp" alt="" class="pearl-strand-img" width="228" height="630" loading="eager" decoding="async">
+          </div>
+          <div class="pearl-strand strand-1">
+            <img src="assets/images/pearl-garland-2-strand-1.webp" alt="" class="pearl-strand-img" width="206" height="473" loading="eager" decoding="async">
+          </div>
+          <div class="pearl-strand strand-2">
+            <img src="assets/images/pearl-garland-2-strand-2.webp" alt="" class="pearl-strand-img" width="186" height="318" loading="eager" decoding="async">
+          </div>
+          <div class="pearl-strand strand-3">
+            <img src="assets/images/pearl-garland-2-strand-3.webp" alt="" class="pearl-strand-img" width="206" height="472" loading="eager" decoding="async">
+          </div>
+          <div class="pearl-strand strand-4">
+            <img src="assets/images/pearl-garland-2-strand-4.webp" alt="" class="pearl-strand-img" width="227" height="630" loading="eager" decoding="async">
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           COUPLE SECTION (العرسان عند اللولو)
+           ================================================================== -->
+      <section id="dress-code" class="section dress-code-section" aria-label="The couple">
+        <div class="container text-center">
+          <div class="dress-code-couple">
+            <img src="assets/images/dresscode-couple-new-transparent.webp" alt="Theo &amp; Grace" class="dress-code-couple-img" width="640" height="994" loading="eager" decoding="async">
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           11. RSVP SECTION
+           ================================================================== -->
+      <section id="rsvp" class="section rsvp-section" aria-label="RSVP">
+        <div class="container text-center">
+          <div class="rsvp-art-wrap reveal">
+            <img src="assets/images/art-3.svg" alt="Wedding heart" class="rsvp-locket-svg" loading="lazy" decoding="async">
+          </div>
+          <p class="section-tag section-tag-ivory reveal">Celebrate with us</p>
+          <h2 class="section-title section-title-ivory reveal reveal-delay-1" data-bind="rsvp.heading">RSVP</h2>
+          <p class="rsvp-deadline-text reveal reveal-delay-2" data-bind="rsvp.deadlineText">
+            Please RSVP by May 27, 2027 so we can finalize our plans.
+          </p>
+
+          <div class="rsvp-card reveal reveal-delay-3">
+            <form id="rsvp-form" class="rsvp-form" novalidate>
+              <!-- Name -->
+              <div class="form-group">
+                <label for="guest-name" class="form-label">Full name</label>
+                <input type="text" id="guest-name" name="guest_name" class="form-input" placeholder="Alex Morgan" required autocomplete="name">
+              </div>
+
+              <!-- Attendance Radio -->
+              <div class="form-group">
+                <label class="form-label">Will you join us?</label>
+                <div class="radio-options-grid">
+                  <label class="radio-card-label is-selected">
+                    <input type="radio" name="attending" value="yes" checked>
+                    <span>Joyfully accept</span>
+                  </label>
+                  <label class="radio-card-label">
+                    <input type="radio" name="attending" value="no">
+                    <span>Regretfully decline</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Note for the couple -->
+              <div class="form-group">
+                <label for="guest-note" class="form-label">A message for the couple</label>
+                <textarea id="guest-note" name="guest_note" class="form-textarea" placeholder="Share your wishes for Grace and Theo..."></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="rsvp-submit-wrap">
+                <button type="submit" class="pill-btn pill-btn-ivory rsvp-submit-btn">
+                  Send RSVP
+                </button>
+              </div>
+            </form>
+
+            <!-- Thank You Message -->
+            <div id="rsvp-thankyou" class="rsvp-thankyou hidden" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================================================================
+         12. FOOTER SECTION
+         ================================================================== -->
+    <footer id="footer" class="footer-section" aria-label="Footer">
+      <div class="container text-center">
+        <p class="footer-quote reveal reveal-delay-1" data-bind="footer.quote">We can’t wait to celebrate with you.</p>
+        <p class="footer-closing reveal reveal-delay-2" data-bind="footer.closing">With love,</p>
+        <div class="footer-monogram reveal reveal-delay-2" lang="en" dir="ltr">
+          <span class="footer-initial">T</span>
+          <img src="assets/images/art-4.svg" alt="Wedding rings" class="footer-rings-small" decoding="async">
+          <span class="footer-initial">G</span>
+        </div>
+        <p class="footer-date reveal reveal-delay-3" data-bind="footer.date">June 19, 2027</p>
+
+        <div class="wasm-credit-wrap reveal reveal-delay-3">
+          <a href="https://www.instagram.com/glowy.invites/" target="_blank" rel="noopener noreferrer" class="wasm-credit-link" aria-label="Glowy Invites on Instagram">
+            <svg class="wasm-insta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span class="wasm-credit-text">glowy.invites</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Application Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
